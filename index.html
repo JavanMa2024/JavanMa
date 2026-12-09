@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WineClub_V1 — 多 Agent 轮次审片与打分系统 v2.0</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three/three.module.min.js",
+      "three/addons/": "./vendor/three/addons/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Pipeline Navigation Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" id="serverStatusDot" title="本地/局域网服务在线"></span>
+        <span class="brand-title">WINECLUB_V1</span>
+        <span class="brand-sub">REVIEW v2.0</span>
+      </div>
+
+      <nav class="stage-tabs" id="stageTabs" role="tablist">
+        <button class="stage-tab active" data-tab="OVERVIEW">
+          <span class="tab-label">总览看板</span>
+          <span class="tab-badge" id="badge-OVERVIEW">0</span>
+        </button>
+        <button class="stage-tab" data-tab="CPT">
+          <span class="tab-label">CPT 概念图</span>
+          <span class="tab-badge" id="badge-CPT">0</span>
+          <span class="unread-badge hidden" id="unread-CPT" title="待审片打分的新更新数">0</span>
+        </button>
+        <button class="stage-tab" data-tab="MOD">
+          <span class="tab-label">MOD 建模</span>
+          <span class="tab-badge" id="badge-MOD">0</span>
+          <span class="unread-badge hidden" id="unread-MOD" title="待审片打分的新更新数">0</span>
+        </button>
+        <button class="stage-tab" data-tab="LDV">
+          <span class="tab-label">LDV/TEX</span>
+          <span class="tab-badge" id="badge-LDV">0</span>
+          <span class="unread-badge hidden" id="unread-LDV" title="待审片打分的新更新数">0</span>
+        </button>
+        <button class="stage-tab" data-tab="ENV">
+          <span class="tab-label">ENV 场景</span>
+          <span class="tab-badge" id="badge-ENV">0</span>
+          <span class="unread-badge hidden" id="unread-ENV" title="待审片打分的新更新数">0</span>
+        </button>
+        <button class="stage-tab" data-tab="LGT">
+          <span class="tab-label">LGT 灯光</span>
+          <span class="tab-badge" id="badge-LGT">0</span>
+          <span class="unread-badge hidden" id="unread-LGT" title="待审片打分的新更新数">0</span>
+        </button>
+        <button class="stage-tab" data-tab="PM">
+          <span class="tab-label">PM 资料库</span>
+          <span class="tab-badge" id="badge-PM">0</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <!-- Client Static Preview Badge (shown in GitHub Pages / Static Mode) -->
+        <span class="static-mode-badge hidden" id="staticModeBadge" title="纯静态在线审片展示版，打分与批注保存在本地浏览器并支持一键导出">
+          ✦ 客户成果预览版 (GitHub Pages)
+        </span>
+        <button class="btn btn-primary hidden" id="btnExportClientFeedback" title="导出客户试评打分与批注 JSON 以便发回制作团队">
+          导出客户评审意见 JSON
+        </button>
+
+        <!-- 10-Min Auto-Refresh Countdown Indicator (Local/LAN Node mode) -->
+        <div class="auto-scan-pill" id="autoScanPill" title="每 10 分钟自动扫描工作区最新轮次并刷新红标">
+          <span class="auto-dot" id="autoScanDot"></span>
+          <span id="autoScanTimerText">自动扫描: 10:00</span>
+          <button class="auto-toggle-btn active" id="btnToggleAutoScan" title="开启 / 暂停 10 分钟自动刷新">开</button>
+        </div>
+
+        <button class="btn btn-primary" id="btnScan" title="立即扫描 CPT/MOD/TEX/UE/PM 目录并更新清单">
+          <span class="icon-spin" id="scanSpinner">↻</span>
+          <span>刷新扫描</span>
+        </button>
+        <button class="btn btn-ghost" id="btnExportTickets" title="查看与导出 <90 分返工工单 JSON">
+          <span>返工工单</span>
+          <span class="pill-danger" id="openTicketsBadge">0</span>
+        </button>
+        <button class="btn btn-ghost" id="btnExportScores" title="导出全量评分记录 JSON">
+          <span>导出报表</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Soft Non-Intrusive Auto-Refresh Update Banner -->
+    <div class="update-banner hidden" id="updateBanner">
+      <div class="update-banner-left">
+        <span class="update-pulse"></span>
+        <span id="updateBannerText">检测到新轮次更新，已自动刷新审片清单与红标提示。</span>
+      </div>
+      <button class="btn btn-sm btn-ghost" id="btnDismissBanner">知道了</button>
+    </div>
+
+    <!-- Main Dynamic Workspace -->
+    <main class="main-body">
+      <!-- 1. OVERVIEW VIEW -->
+      <section id="view-OVERVIEW" class="view-panel active">
+        <div class="overview-container">
+          <div class="kpi-grid" id="kpiGrid"></div>
+
+          <div class="overview-columns">
+            <div class="overview-left">
+              <div class="card">
+                <div class="card-header">
+                  <h2>全管线审片进度矩阵</h2>
+                  <span class="hint">门禁标准：用户打分 ≥ 90 通过 · 单轮提升 ≥ 20% 达标</span>
+                </div>
+                <div class="stage-matrix" id="stageMatrix"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <h2>待返工工单列表 (Score &lt; 90)</h2>
+                  <button class="btn btn-sm btn-ghost" id="btnCopyAllTickets">复制全部工单 JSON</button>
+                </div>
+                <div class="tickets-list" id="overviewTicketsList"></div>
+              </div>
+            </div>
+
+            <div class="overview-right">
+              <div class="card master-ref-card">
+                <div class="card-header">
+                  <h2>主参考概念基准图</h2>
+                  <span class="tag-gold">MASTER REF</span>
+                </div>
+                <div class="master-ref-preview" id="masterRefPreview"></div>
+                <div class="master-ref-meta" id="masterRefMeta"></div>
+              </div>
+
+              <div class="card" id="lanNasCard">
+                <div class="card-header">
+                  <h2 id="lanNasCardTitle">局域网实时协作 &amp; NAS 同步</h2>
+                  <button class="btn btn-sm btn-primary" id="btnNasSync">同步到 NAS</button>
+                </div>
+                <div class="lan-nas-box" id="lanNasBox"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <h2>工作区扫描状态</h2>
+                  <span class="hint" id="lastScanTime">--</span>
+                </div>
+                <div class="scan-info" id="scanStatsBox"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. STAGE REVIEW WORKSPACE (CPT / MOD / LDV / ENV / LGT) -->
+      <section id="view-STAGE" class="view-panel">
+        <div class="review-layout">
+          <!-- Left Asset Browser -->
+          <aside class="asset-sidebar">
+            <div class="sidebar-filters">
+              <input
+                type="text"
+                id="assetSearch"
+                class="input"
+                placeholder="搜索资产 / 机位 / 灯光方案..."
+              />
+              <div class="filter-row">
+                <select id="categoryFilter" class="select">
+                  <option value="ALL">全部分类</option>
+                </select>
+                <select id="statusFilter" class="select">
+                  <option value="ALL">全部状态</option>
+                  <option value="UNREAD">有新更新 (红标)</option>
+                  <option value="APPROVED">已通过 (≥90)</option>
+                  <option value="REVISION_REQUIRED">需返工 (&lt;90)</option>
+                  <option value="UNREVIEWED">待打分</option>
+                </select>
+              </div>
+            </div>
+            <div class="asset-list" id="assetList"></div>
+          </aside>
+
+          <!-- Center Darkroom Viewer -->
+          <div class="viewer-stage">
+            <div class="viewer-header" id="viewerHeader">
+              <div class="viewer-title-group">
+                <span class="stage-pill" id="curStagePill">--</span>
+                <h2 id="curAssetTitle">请选择左侧资产</h2>
+                <span class="meta-chip" id="curResolutionChip">-- × --</span>
+                <span class="meta-chip" id="curFileSizeChip">--</span>
+              </div>
+              <div class="viewer-header-right">
+                <span class="path-chip" id="curPathChip" title="项目内相对路径">--</span>
+                <button class="btn btn-sm btn-ghost" id="btnFullscreenLightbox" title="全屏灯箱审片 (快捷键 F)">
+                  ⛶ 全屏灯箱
+                </button>
+              </div>
+            </div>
+
+            <!-- Darkroom Controls Bar -->
+            <div class="viewer-toolbar">
+              <div class="toolbar-group" id="viewModeGroup">
+                <button class="tool-btn active" data-mode="single">单图审片</button>
+                <button class="tool-btn" data-mode="curtain">卷帘对比</button>
+                <button class="tool-btn" data-mode="side">并排对比</button>
+                <button class="tool-btn tool-btn-3d hidden" id="btnMode3D" data-mode="model3d" title="实时 Three.js 三维交互检视（灰模 / 带网格灰模 / 带材质）">
+                  ◇ 3D 交互检视
+                </button>
+              </div>
+
+              <div class="toolbar-group" id="compareTargetGroup" style="display: none;">
+                <span class="toolbar-label">对比基准:</span>
+                <select id="compareTargetSelect" class="select select-sm"></select>
+              </div>
+
+              <div class="toolbar-group" id="zoomControlsGroup">
+                <button class="tool-btn" id="btnZoomOut" title="缩小 (-)">−</button>
+                <span class="zoom-readout" id="zoomReadout">适应</span>
+                <button class="tool-btn" id="btnZoomIn" title="放大 (+)">+</button>
+                <button class="tool-btn" id="btnZoomNative" title="1:1 原图分辨率">1:1</button>
+                <button class="tool-btn" id="btnZoomFit" title="适应画布 (0)">适应</button>
+              </div>
+
+              <div class="toolbar-group">
+                <span class="toolbar-label">暗房底色:</span>
+                <button class="swatch-btn active" data-bg="#101012" style="background:#101012" title="暗房黑 #101012"></button>
+                <button class="swatch-btn" data-bg="#1e1e1e" style="background:#1e1e1e" title="12% 中性灰"></button>
+                <button class="swatch-btn" data-bg="#303030" style="background:#303030" title="18% 标准灰"></button>
+                <button class="swatch-btn" data-bg="#808080" style="background:#808080" title="50% 中灰曝光校验"></button>
+              </div>
+            </div>
+
+            <!-- Darkroom Canvas Viewport -->
+            <div class="canvas-viewport" id="canvasViewport">
+              <div class="empty-canvas" id="emptyCanvas">
+                <div class="empty-icon">◈</div>
+                <p>当前环节暂无可审片资产</p>
+                <p class="empty-sub">将渲染图、Web3D .glb 模型或 1080p MP4 放入对应目录后点击右上角「刷新扫描」即可自动加载</p>
+              </div>
+
+              <!-- Image Single View -->
+              <div class="media-single hidden" id="mediaSingle">
+                <img id="singleImg" alt="Review Media" draggable="false" />
+              </div>
+
+              <!-- Image Before/After Curtain View -->
+              <div class="media-curtain hidden" id="mediaCurtain">
+                <div class="curtain-stage" id="curtainStage">
+                  <img id="curtainAfterImg" class="curtain-img curtain-after" alt="Current Round" draggable="false" />
+                  <div class="curtain-before-wrap" id="curtainBeforeWrap">
+                    <img id="curtainBeforeImg" class="curtain-img curtain-before" alt="Reference / Previous" draggable="false" />
+                  </div>
+                  <div class="curtain-divider" id="curtainDivider">
+                    <div class="curtain-handle">⇄</div>
+                  </div>
+                  <div class="curtain-label label-left" id="curtainLeftLabel">BEFORE</div>
+                  <div class="curtain-label label-right" id="curtainRightLabel">AFTER</div>
+                </div>
+              </div>
+
+              <!-- Image Side-by-Side View -->
+              <div class="media-side hidden" id="mediaSide">
+                <div class="side-pane">
+                  <div class="side-label" id="sideLeftLabel">参考 / 上一轮</div>
+                  <div class="side-img-wrap"><img id="sideLeftImg" alt="Left Compare" draggable="false" /></div>
+                </div>
+                <div class="side-pane">
+                  <div class="side-label" id="sideRightLabel">当前轮次</div>
+                  <div class="side-img-wrap"><img id="sideRightImg" alt="Right Compare" draggable="false" /></div>
+                </div>
+              </div>
+
+              <!-- Real-time Three.js 3D Interactive Inspector (3 Display Modes) -->
+              <div class="media-3d hidden" id="media3D">
+                <div class="viewer3d-canvas" id="viewer3dCanvas"></div>
+
+                <!-- Top-left: 3 Display Modes Switcher -->
+                <div class="viewer3d-hud-tl">
+                  <span class="hud-label">显示模式:</span>
+                  <button class="mode3d-btn" data-3d-mode="clay">灰模</button>
+                  <button class="mode3d-btn" data-3d-mode="wireframe">带网格的灰模</button>
+                  <button class="mode3d-btn active" data-3d-mode="material">带材质的效果</button>
+                </div>
+
+                <!-- Top-right: Helper Controls -->
+                <div class="viewer3d-hud-tr">
+                  <button class="hud-btn" id="btn3dResetCam" title="重置相机居中构图">⌖ 重置视角</button>
+                  <button class="hud-btn" id="btn3dAutoRotate" title="开启 / 关闭模型自动旋转">⟳ 自动旋转</button>
+                  <button class="hud-btn active" id="btn3dToggleGrid" title="显示 / 隐藏地面参考网格">⊞ 地面网格</button>
+                </div>
+
+                <!-- Center Loading Progress Overlay -->
+                <div class="viewer3d-loader hidden" id="viewer3dLoader">
+                  <div class="loader-title" id="viewer3dLoaderText">正在加载 3D 模型...</div>
+                  <div class="loader-bar-track">
+                    <div class="loader-bar-fill" id="viewer3dLoaderFill" style="width: 0%"></div>
+                  </div>
+                </div>
+
+                <!-- Bottom-left: Geometry Telemetry -->
+                <div class="viewer3d-hud-bl" id="viewer3dStats">
+                  等待加载 GLB 几何信息...
+                </div>
+
+                <!-- Bottom-right: Orbit Controls Legend -->
+                <div class="viewer3d-hud-br">
+                  左键旋转 · 右键平移 · 滚轮缩放
+                </div>
+              </div>
+
+              <!-- 1080p MP4 Video Player -->
+              <div class="media-video hidden" id="mediaVideo">
+                <video id="reviewVideo" controls playsinline preload="metadata"></video>
+                <div class="video-pro-bar">
+                  <div class="video-controls-left">
+                    <button class="tool-btn" id="btnFrameBack" title="上一帧 (-1/24s)">◀ 1f</button>
+                    <button class="tool-btn" id="btnFrameFwd" title="下一帧 (+1/24s)">1f ▶</button>
+                    <button class="tool-btn" id="btnVideoLoop">循环: 关</button>
+                    <select id="videoSpeedSelect" class="select select-sm">
+                      <option value="0.5">0.5x</option>
+                      <option value="1" selected>1.0x</option>
+                      <option value="1.5">1.5x</option>
+                      <option value="2">2.0x</option>
+                    </select>
+                  </div>
+                  <div class="video-readout" id="videoReadout">00:00.00 / 00:00.00 · 1080p</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Round Timeline Strip -->
+            <div class="round-timeline-bar">
+              <div class="timeline-header">
+                <span class="timeline-title">轮次演进时间线 (Round 1 ~ 5 / 返工 Round 6+)</span>
+                <span class="timeline-hint" id="roundSummaryText">点击切换轮次 · 键盘 ← / → 快速对比</span>
+              </div>
+              <div class="round-pills" id="roundPills"></div>
+            </div>
+          </div>
+
+          <!-- Right Scoring & Rubric Inspector Dock -->
+          <aside class="inspector-dock">
+            <div class="inspector-tabs">
+              <button class="inspector-tab active" data-itab="score">用户打分 &amp; 90分门禁</button>
+              <button class="inspector-tab" data-itab="rubric">CPT 评分 &amp; 曲线</button>
+            </div>
+
+            <!-- Inspector Panel 1: User Scoring & Gate -->
+            <div class="inspector-body active" id="itab-score">
+              <div class="gate-banner gate-pending" id="gateBanner">
+                <div class="gate-banner-top">
+                  <span class="gate-status-text" id="gateStatusText">待审片打分</span>
+                  <span class="gate-score-big" id="gateScoreBig">--</span>
+                </div>
+                <div class="gate-banner-sub" id="gateStatusSub">门禁规则：≥ 90 分通过，&lt; 90 分自动生成返工指令</div>
+              </div>
+
+              <div class="score-control-box">
+                <div class="score-label-row">
+                  <label for="scoreSlider">审片综合打分 (0 - 100)</label>
+                  <input type="number" id="scoreNumber" class="score-number-input" min="0" max="100" step="1" value="90" />
+                </div>
+                <div class="slider-wrap">
+                  <input type="range" id="scoreSlider" min="0" max="100" step="1" value="90" />
+                  <div class="slider-gate-mark" title="90分通过门禁线"><span>90</span></div>
+                </div>
+                <div class="quick-scores">
+                  <button class="chip-btn" data-score="60">60</button>
+                  <button class="chip-btn" data-score="75">75</button>
+                  <button class="chip-btn" data-score="85">85</button>
+                  <button class="chip-btn chip-gate" data-score="90">90 门禁</button>
+                  <button class="chip-btn" data-score="95">95</button>
+                </div>
+              </div>
+
+              <div class="defect-tags-box">
+                <div class="field-label">问题标签 / 关注点（可多选）</div>
+                <div class="defect-tags" id="defectTags">
+                  <button class="tag-toggle" data-tag="比例轮廓">比例轮廓</button>
+                  <button class="tag-toggle" data-tag="布线细节">布线细节</button>
+                  <button class="tag-toggle" data-tag="材质粗糙度">材质粗糙度</button>
+                  <button class="tag-toggle" data-tag="色彩还原">色彩还原</button>
+                  <button class="tag-toggle" data-tag="构图机位">构图机位</button>
+                  <button class="tag-toggle" data-tag="灯光层次">灯光层次</button>
+                  <button class="tag-toggle" data-tag="曝光/色温">曝光/色温</button>
+                  <button class="tag-toggle" data-tag="穿模/穿帮">穿模/穿帮</button>
+                  <button class="tag-toggle" data-tag="氛围质感">氛围质感</button>
+                </div>
+              </div>
+
+              <div class="notes-box">
+                <label class="field-label" for="reviewNotes">文字批注 / 具体修改意见</label>
+                <textarea
+                  id="reviewNotes"
+                  class="textarea"
+                  rows="4"
+                  placeholder="请输入具体修改要求（例如：红酒架木纹粗糙度偏高、吧台黄铜高光偏死、暖光色温建议调至 2800K）..."
+                ></textarea>
+              </div>
+
+              <div class="score-actions">
+                <button class="btn btn-primary btn-full" id="btnSaveScore">保存打分与门禁状态</button>
+              </div>
+
+              <!-- Auto-generated Revision Instruction Card (shown when < 90) -->
+              <div class="revision-card hidden" id="revisionCard">
+                <div class="revision-card-header">
+                  <span>⚠ 已触发返工工单 (&lt; 90)</span>
+                  <span class="agent-tag" id="revTargetAgent">MOD</span>
+                </div>
+                <pre class="revision-json" id="revisionJsonPreview"></pre>
+                <div class="revision-card-actions">
+                  <button class="btn btn-sm btn-danger" id="btnCopyRevisionJson">复制返工 JSON</button>
+                  <button class="btn btn-sm btn-ghost" id="btnCopyDispatchPrompt">复制派发 Prompt</button>
+                </div>
+              </div>
+
+              <div class="history-box" id="scoreHistoryBox">
+                <div class="field-label">打分历史记录</div>
+                <div class="history-list" id="scoreHistoryList"></div>
+              </div>
+            </div>
+
+            <!-- Inspector Panel 2: CPT Rubric & Round Progression -->
+            <div class="inspector-body" id="itab-rubric">
+              <div class="rubric-section">
+                <div class="field-label">轮次得分演进曲线 (校验 ≥ 20% 提升标准)</div>
+                <div class="chart-container" id="scoreChartContainer"></div>
+              </div>
+
+              <div class="rubric-section">
+                <div class="field-label">CPT 评分标准与本轮分项得分</div>
+                <div class="rubric-list" id="rubricList"></div>
+              </div>
+
+              <div class="rubric-section">
+                <div class="field-label">本轮修改要点与 Agent 说明</div>
+                <div class="changes-box" id="changesBox"></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 3. PM DOCS WORKSPACE -->
+      <section id="view-PM" class="view-panel">
+        <div class="pm-layout">
+          <aside class="pm-sidebar">
+            <div class="pm-sidebar-header">
+              <h3>PM 参考文档库</h3>
+              <span class="hint">自动扫描 G:\WineClub_V1\PM</span>
+            </div>
+            <div class="pm-doc-list" id="pmDocList"></div>
+          </aside>
+          <div class="pm-viewer" id="pmViewer">
+            <div class="empty-canvas">
+              <div class="empty-icon">▤</div>
+              <p>从左侧选择 PM 文档进行查阅</p>
+              <p class="empty-sub">支持 .md / .txt / .json / .pdf 及参考图片在线预览</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Fullscreen Darkroom Lightbox Modal -->
+  <div class="lightbox-modal hidden" id="lightboxModal">
+    <div class="lightbox-topbar">
+      <div class="lightbox-info">
+        <span class="stage-pill" id="lbStagePill">--</span>
+        <strong id="lbTitle">--</strong>
+        <span class="meta-chip" id="lbRes">--</span>
+      </div>
+      <div class="lightbox-controls">
+        <button class="tool-btn active" data-lb-mode="single">单图</button>
+        <button class="tool-btn" data-lb-mode="curtain">卷帘对比</button>
+        <button class="tool-btn" data-lb-mode="side">并排对比</button>
+        <select id="lbCompareSelect" class="select select-sm"></select>
+        <button class="tool-btn" id="lbPrevRound">◀ 上一轮</button>
+        <button class="tool-btn" id="lbNextRound">下一轮 ▶</button>
+        <button class="tool-btn" id="lbZoomFit">适应 (0)</button>
+        <button class="tool-btn" id="lbZoom100">1:1 (1)</button>
+        <button class="btn btn-sm btn-danger" id="lbClose">关闭 (Esc)</button>
+      </div>
+    </div>
+    <div class="lightbox-stage" id="lbStage"></div>
+  </div>
+
+  <!-- Tickets Export Modal -->
+  <div class="modal-overlay hidden" id="ticketsModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3>返工工单汇总 (data/revision_tickets.json)</h3>
+        <button class="btn btn-sm btn-ghost" id="btnCloseTicketsModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="hint">以下工单由 90 分门禁自动生成，可直接复制 JSON 派发给对应 Agent（CPT / MOD / LDV / ENV / LGT）：</p>
+        <pre class="modal-code" id="ticketsModalCode"></pre>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="btnDownloadTicketsJson">下载 revision_tickets.json</button>
+        <button class="btn btn-primary" id="btnCopyModalTickets">一键复制 JSON</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script type="module" src="./viewer3d.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

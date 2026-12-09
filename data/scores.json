@@ -1,0 +1,917 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "WineClub_V1",
+  "gateThreshold": 90,
+  "updatedAt": "2026-12-09T08:30:17.365Z",
+  "scores": {
+    "CPT_05_PROP_SHEETS": {
+      "assetId": "CPT_05_PROP_SHEETS",
+      "assetName": "05_Prop_Sheets",
+      "stage": "CPT",
+      "agent": "CPT",
+      "round": 1,
+      "mediaPath": "CPT/05_Prop_Sheets/PROP_13_Spiral_Terrazzo_Staircase_Sheet.jpg",
+      "score": 90,
+      "status": "APPROVED",
+      "gatePassed": true,
+      "tags": [],
+      "notes": "",
+      "reviewer": "Director",
+      "updatedAt": "2026-12-09T06:06:13.982Z",
+      "byRound": {
+        "1": {
+          "score": 90,
+          "status": "APPROVED",
+          "tags": [],
+          "notes": "",
+          "updatedAt": "2026-12-09T06:06:13.982Z"
+        }
+      },
+      "history": [
+        {
+          "round": 1,
+          "score": 90,
+          "status": "APPROVED",
+          "tags": [],
+          "notes": "",
+          "updatedAt": "2026-12-09T06:06:13.982Z"
+        }
+      ]
+    },
+    "CPT_04_MULTI_ANGLE_VIEWS": {
+      "assetId": "CPT_04_MULTI_ANGLE_VIEWS",
+      "assetName": "04_Multi_Angle_Views",
+      "stage": "CPT",
+      "agent": "CPT",
+      "round": 2,
+      "mediaPath": "CPT/04_Multi_Angle_Views/MA_05_Reverse_Angle_Lounge_View_R2.jpg",
+      "score": 90,
+      "status": "APPROVED",
+      "gatePassed": true,
+      "tags": [],
+      "notes": "反打镜头（在桥上的镜头）看到楼梯上的空间是错的",
+      "reviewer": "Director",
+      "updatedAt": "2026-12-09T07:32:56.600Z",
+      "byRound": {
+        "1": {
+          "score": 75,
+          "status": "REVISION_REQUIRED",
+          "tags": [],
+          "notes": "反打镜头（在桥上的镜头）看到楼梯上的空间是错的",
+          "updatedAt": "2026-12-09T06:07:27.274Z"
+        },
+        "2": {
+          "score": 90,
+          "status": "APPROVED",
+          "tags": [],
+          "notes": "反打镜头（在桥上的镜头）看到楼梯上的空间是错的",
+          "updatedAt": "2026-12-09T07:32:56.600Z"
+        }
+      },
+      "history": [
+        {
+          "round": 1,
+          "score": 75,
+          "status": "REVISION_REQUIRED",
+          "tags": [],
+          "notes": "反打镜头（在桥上的镜头）看到楼梯上的空间是错的",
+          "updatedAt": "2026-12-09T06:07:27.274Z"
+        },
+        {
+          "round": 2,
+          "score": 90,
+          "status": "APPROVED",
+          "tags": [],
+          "notes": "反打镜头（在桥上的镜头）看到楼梯上的空间是错的",
+          "updatedAt": "2026-12-09T07:32:56.600Z"
+        }
+      ]
+    },
+    "CPT_03_AXONOMETRIC_40DEG": {
+      "assetId": "CPT_03_AXONOMETRIC_40DEG",
+      "assetName": "03_Axonometric_40deg",
+      "stage": "CPT",
+      "agent": "CPT",
+      "round": 1,
+      "mediaPath": "CPT/03_Axonometric_40deg/AXO_01_40deg_Cutaway_Overview.jpg",
+      "score": 90,
+      "status": "APPROVED",
+      "gatePassed": true,
+      "tags": [],
+      "notes": "",
+      "reviewer": "Director",
+      "updatedAt": "2026-12-09T06:07:44.070Z",
+      "byRound": {
+        "1": {
+          "score": 90,
+          "status": "APPROVED",
+          "tags": [],
+          "notes": "",
+          "updatedAt": "2026-12-09T06:07:44.070Z"
+        }
+      },
+      "history": [
+        {
+          "round": 1,
+          "score": 90,
+          "status": "APPROVED",
+          "tags": [],
+          "notes": "",
+          "updatedAt": "2026-12-09T06:07:44.070Z"
+        }
+      ]
+    },
+    "CPT_02_SCALE_PROPORTIONS": {
+      "assetId": "CPT_02_SCALE_PROPORTIONS",
+      "assetName": "02_Scale_Proportions",
+      "stage": "CPT",
+      "agent": "CPT",
+      "round": 2,
+      "mediaPath": "CPT/02_Scale_Proportions/SP_02_Furniture_Prop_Scale_Lineup_R2.jpg",
+      "score": 90,
+      "status": "APPROVED",
+      "gatePassed": true,
+      "tags": [],
+      "notes": "椅子，灯具，酒瓶，酒杯，烟灰缸等比例太大了",
+      "reviewer": "Director",
+      "updatedAt": "2026-12-09T07:32:12.234Z",
+      "byRound": {
+        "1": {
+          "score": 75,
+          "status": "REVISION_REQUIRED",
+          "tags": [],
+          "notes": "椅子，灯具，酒瓶，酒杯，烟灰缸等比例太大了",
+          "updatedAt": "2026-12-09T06:08:44.697Z"
+        },
+        "2": {
+          "score": 90,
+          "status": "APPROVED",
+          "tags": [],
+          "notes": "椅子，灯具，酒瓶，酒杯，烟灰缸等比例太大了",
+          "updatedAt": "2026-12-09T07:32:12.234Z"
+        }
+      },
+      "history": [
+        {
+          "round": 1,
+          "score": 75,
+          "status": "REVISION_REQUIRED",
+          "tags": [],
+          "notes": "椅子，灯具，酒瓶，酒杯，烟灰缸等比例太大了",
+          "updatedAt": "2026-12-09T06:08:44.697Z"
+        },
+        {
+          "round": 2,
+          "score": 90,
+          "status": "APPROVED",
+          "tags": [],
+          "notes": "椅子，灯具，酒瓶，酒杯，烟灰缸等比例太大了",
+          "updatedAt": "2026-12-09T07:32:12.234Z"
+        }
+      ]
+    },
+    "CPT_01_CONSTRUCTION_DRAWINGS": {
+      "assetId": "CPT_01_CONSTRUCTION_DRAWINGS",
+      "assetName": "01_Construction_Drawings",
+      "stage": "CPT",
+      "agent": "CPT",
+      "round": 3,
+      "mediaPath": "CPT/01_Construction_Drawings/CD_04_Front_Elevation_North_R3.jpg",
+      "score": 90,
+      "status": "APPROVED",
+      "gatePassed": true,
+      "tags": [],
+      "notes": "现在的场景施工图看着还是不对的，可以从顶部、前视、后视、左侧、右侧分别出施工图",
+      "reviewer": "Director",
+      "updatedAt": "2026-12-09T08:04:07.841Z",
+      "byRound": {
+        "1": {
+          "score": 75,
+          "status": "REVISION_REQUIRED",
+          "tags": [],
+          "notes": "",
+          "updatedAt": "2026-12-09T06:09:19.556Z"
+        },
+        "2": {
+          "score": 60,
+          "status": "REVISION_REQUIRED",
+          "tags": [],
+          "notes": "现在的场景施工图看着还是不对的，可以从顶部、前视、后视、左侧、右侧分别出施工图",
+          "updatedAt": "2026-12-09T07:34:49.396Z"
+        },
+        "3": {
+          "score": 90,
+          "status": "APPROVED",
+          "tags": [],
+          "notes": "现在的场景施工图看着还是不对的，可以从顶部、前视、后视、左侧、右侧分别出施工图",
+          "updatedAt": "2026-12-09T08:04:07.841Z"
+        }
+      },
+      "history": [
+        {
+          "round": 1,
+          "score": 75,
+          "status": "REVISION_REQUIRED",
+          "tags": [],
+          "notes": "",
+          "updatedAt": "2026-12-09T06:09:19.556Z"
+        },
+        {
+          "round": 2,
+          "score": 60,
+          "status": "REVISION_REQUIRED",
+          "tags": [],
+          "notes": "现在的场景施工图看着还是不对的，可以从顶部、前视、后视、左侧、右侧分别出施工图",
+          "updatedAt": "2026-12-09T07:34:49.396Z"
+        },
+        {
+          "round": 3,
+          "score": 90,
+          "status": "APPROVED",
+          "tags": [],
+          "notes": "现在的场景施工图看着还是不对的，可以从顶部、前视、后视、左侧、右侧分别出施工图",
+          "updatedAt": "2026-12-09T08:04:07.841Z"
+        }
+      ]
+    },
+    "CPT_MASTER_REF": {
+      "assetId": "CPT_MASTER_REF",
+      "assetName": "主参考概念图 (BATCH-0014-S06)",
+      "stage": "CPT",
+      "agent": "CPT",
+      "round": 0,
+      "mediaPath": "CPT/NB/BATCH-0014-S06.webp",
+      "score": 90,
+      "status": "APPROVED",
+      "gatePassed": true,
+      "tags": [],
+      "notes": "",
+      "reviewer": "Director",
+      "updatedAt": "2026-12-09T06:09:22.971Z",
+      "byRound": {
+        "0": {
+          "score": 90,
+          "status": "APPROVED",
+          "tags": [],
+          "notes": "",
+          "updatedAt": "2026-12-09T06:09:22.971Z"
+        }
+      },
+      "history": [
+        {
+          "round": 0,
+          "score": 90,
+          "status": "APPROVED",
+          "tags": [],
+          "notes": "",
+          "updatedAt": "2026-12-09T06:09:22.971Z"
+        }
+      ]
+    },
+    "MOD_PROP_01_CRYSTALCHANDELIER": {
+      "assetId": "MOD_PROP_01_CRYSTALCHANDELIER",
+      "assetName": "PROP_01 多层金色水晶吊灯 (SM_WC_CrystalChandelier)",
+      "stage": "MOD",
+      "agent": "MOD",
+      "round": 5,
+      "mediaPath": "MOD/PROP_01_CrystalChandelier/PROP_01_R5.jpg",
+      "score": 90,
+      "status": "APPROVED",
+      "gatePassed": true,
+      "tags": [],
+      "notes": "",
+      "reviewer": "Director",
+      "updatedAt": "2026-12-09T07:18:30.509Z",
+      "byRound": {
+        "5": {
+          "score": 90,
+          "status": "APPROVED",
+          "tags": [],
+          "notes": "",
+          "updatedAt": "2026-12-09T07:18:30.509Z"
+        }
+      },
+      "history": [
+        {
+          "round": 5,
+          "score": 90,
+          "status": "APPROVED",
+          "tags": [],
+          "notes": "",
+          "updatedAt": "2026-12-09T07:18:30.509Z"
+        }
+      ]
+    },
+    "MOD_PROP_02_MEMPHISBOOKCASE": {
+      "assetId": "MOD_PROP_02_MEMPHISBOOKCASE",
+      "assetName": "PROP_02 孟菲斯波浪粉红丝带书架 (SM_WC_MemphisBookcase)",
+      "stage": "MOD",
+      "agent": "MOD",
+      "round": 5,
+      "mediaPath": "MOD/PROP_02_MemphisBookcase/PROP_02_R5.jpg",
+      "score": 90,
+      "status": "APPROVED",
+      "gatePassed": true,
+      "tags": [],
+      "notes": "",
+      "reviewer": "Director",
+      "updatedAt": "2026-12-09T07:18:53.112Z",
+      "byRound": {
+        "5": {
+          "score": 90,
+          "status": "APPROVED",
+          "tags": [],
+          "notes": "",
+          "updatedAt": "2026-12-09T07:18:53.112Z"
+        }
+      },
+      "history": [
+        {
+          "round": 5,
+          "score": 90,
+          "status": "APPROVED",
+          "tags": [],
+          "notes": "",
+          "updatedAt": "2026-12-09T07:18:53.112Z"
+        }
+      ]
+    },
+    "MOD_PROP_03_BLUEVELVETSOFA": {
+      "assetId": "MOD_PROP_03_BLUEVELVETSOFA",
+      "assetName": "PROP_03 深蓝竖褶天鹅绒镀铬沙发 (SM_WC_BlueVelvetSofa)",
+      "stage": "MOD",
+      "agent": "MOD",
+      "round": 7,
+      "mediaPath": "MOD/PROP_03_BlueVelvetSofa/PROP_03_R7.jpg",
+      "score": 90,
+      "status": "APPROVED",
+      "gatePassed": true,
+      "tags": [],
+      "notes": "枕头太瘪了，充棉的感觉要膨胀一点点",
+      "reviewer": "Director",
+      "updatedAt": "2026-12-09T08:04:30.231Z",
+      "byRound": {
+        "5": {
+          "score": 75,
+          "status": "REVISION_REQUIRED",
+          "tags": [],
+          "notes": "两个枕头不要穿插到沙发里，枕头采用blender的布料模拟方法去制作",
+          "updatedAt": "2026-12-09T07:19:58.836Z"
+        },
+        "6": {
+          "score": 85,
+          "status": "REVISION_REQUIRED",
+          "tags": [],
+          "notes": "枕头太瘪了，充棉的感觉要膨胀一点点",
+          "updatedAt": "2026-12-09T07:41:14.859Z"
+        },
+        "7": {
+          "score": 90,
+          "status": "APPROVED",
+          "tags": [],
+          "notes": "枕头太瘪了，充棉的感觉要膨胀一点点",
+          "updatedAt": "2026-12-09T08:04:30.231Z"
+        }
+      },
+      "history": [
+        {
+          "round": 5,
+          "score": 75,
+          "status": "REVISION_REQUIRED",
+          "tags": [],
+          "notes": "两个枕头不要穿插到沙发里，枕头采用blender的布料模拟方法去制作",
+          "updatedAt": "2026-12-09T07:19:58.836Z"
+        },
+        {
+          "round": 6,
+          "score": 85,
+          "status": "REVISION_REQUIRED",
+          "tags": [],
+          "notes": "枕头太瘪了，充棉的感觉要膨胀一点点",
+          "updatedAt": "2026-12-09T07:41:14.859Z"
+        },
+        {
+          "round": 7,
+          "score": 90,
+          "status": "APPROVED",
+          "tags": [],
+          "notes": "枕头太瘪了，充棉的感觉要膨胀一点点",
+          "updatedAt": "2026-12-09T08:04:30.231Z"
+        }
+      ]
+    },
+    "MOD_PROP_04_TERRAZZOCOFFEETABLE": {
+      "assetId": "MOD_PROP_04_TERRAZZOCOFFEETABLE",
+      "assetName": "PROP_04 彩色水磨石圆柱茶几 (SM_WC_TerrazzoCoffeeTable)",
+      "stage": "MOD",
+      "agent": "MOD",
+      "round": 5,
+      "mediaPath": "MOD/PROP_04_TerrazzoCoffeeTable/PROP_04_R5.jpg",
+      "score": 90,
+      "status": "APPROVED",
+      "gatePassed": true,
+      "tags": [],
+      "notes": "",
+      "reviewer": "Director",
+      "updatedAt": "2026-12-09T07:20:01.553Z",
+      "byRound": {
+        "5": {
+          "score": 90,
+          "status": "APPROVED",
+          "tags": [],
+          "notes": "",
+          "updatedAt": "2026-12-09T07:20:01.553Z"
+        }
+      },
+      "history": [
+        {
+          "round": 5,
+          "score": 90,
+          "status": "APPROVED",
+          "tags": [],
+          "notes": "",
+          "updatedAt": "2026-12-09T07:20:01.553Z"
+        }
+      ]
+    },
+    "MOD_PROP_05_PINKVELVETOTTOMAN": {
+      "assetId": "MOD_PROP_05_PINKVELVETOTTOMAN",
+      "assetName": "PROP_05 粉红天鹅绒南瓜褶脚凳 (SM_WC_PinkVelvetOttoman)",
+      "stage": "MOD",
+      "agent": "MOD",
+      "round": 5,
+      "mediaPath": "MOD/PROP_05_PinkVelvetOttoman/PROP_05_R5.jpg",
+      "score": 90,
+      "status": "APPROVED",
+      "gatePassed": true,
+      "tags": [],
+      "notes": "",
+      "reviewer": "Director",
+      "updatedAt": "2026-12-09T07:20:08.184Z",
+      "byRound": {
+        "5": {
+          "score": 90,
+          "status": "APPROVED",
+          "tags": [],
+          "notes": "",
+          "updatedAt": "2026-12-09T07:20:08.184Z"
+        }
+      },
+      "history": [
+        {
+          "round": 5,
+          "score": 90,
+          "status": "APPROVED",
+          "tags": [],
+          "notes": "",
+          "updatedAt": "2026-12-09T07:20:08.184Z"
+        }
+      ]
+    },
+    "MOD_PROP_06_CHESTERFIELDARMCHAIR": {
+      "assetId": "MOD_PROP_06_CHESTERFIELDARMCHAIR",
+      "assetName": "PROP_06 切斯特菲尔德真皮扶手椅 (SM_WC_ChesterfieldArmchair)",
+      "stage": "MOD",
+      "agent": "MOD",
+      "round": 5,
+      "mediaPath": "MOD/PROP_06_ChesterfieldArmchair/PROP_06_R5.jpg",
+      "score": 90,
+      "status": "APPROVED",
+      "gatePassed": true,
+      "tags": [],
+      "notes": "",
+      "reviewer": "Director",
+      "updatedAt": "2026-12-09T07:20:15.110Z",
+      "byRound": {
+        "5": {
+          "score": 90,
+          "status": "APPROVED",
+          "tags": [],
+          "notes": "",
+          "updatedAt": "2026-12-09T07:20:15.110Z"
+        }
+      },
+      "history": [
+        {
+          "round": 5,
+          "score": 90,
+          "status": "APPROVED",
+          "tags": [],
+          "notes": "",
+          "updatedAt": "2026-12-09T07:20:15.110Z"
+        }
+      ]
+    },
+    "MOD_PROP_07_BRASSMUSHROOMLAMP": {
+      "assetId": "MOD_PROP_07_BRASSMUSHROOMLAMP",
+      "assetName": "PROP_07 复古抛光黄铜蘑菇台灯 (SM_WC_BrassMushroomLamp)",
+      "stage": "MOD",
+      "agent": "MOD",
+      "round": 5,
+      "mediaPath": "MOD/PROP_07_BrassMushroomLamp/PROP_07_R5.jpg",
+      "score": 90,
+      "status": "APPROVED",
+      "gatePassed": true,
+      "tags": [],
+      "notes": "",
+      "reviewer": "Director",
+      "updatedAt": "2026-12-09T07:20:18.608Z",
+      "byRound": {
+        "5": {
+          "score": 90,
+          "status": "APPROVED",
+          "tags": [],
+          "notes": "",
+          "updatedAt": "2026-12-09T07:20:18.608Z"
+        }
+      },
+      "history": [
+        {
+          "round": 5,
+          "score": 90,
+          "status": "APPROVED",
+          "tags": [],
+          "notes": "",
+          "updatedAt": "2026-12-09T07:20:18.608Z"
+        }
+      ]
+    },
+    "MOD_PROP_08_WHISKEYCIGARSET": {
+      "assetId": "MOD_PROP_08_WHISKEYCIGARSET",
+      "assetName": "PROP_08 水晶威士忌酒器与雪茄套装 (SM_WC_WhiskeyCigarSet)",
+      "stage": "MOD",
+      "agent": "MOD",
+      "round": 6,
+      "mediaPath": "MOD/PROP_08_WhiskeyCigarSet/PROP_08_R6.jpg",
+      "score": 90,
+      "status": "APPROVED",
+      "gatePassed": true,
+      "tags": [],
+      "notes": "烟灰缸和木箱子穿插了，然后玻璃瓶子表面上缺少概念图里的类似菱形结构的，需要再丰富一下",
+      "reviewer": "Director",
+      "updatedAt": "2026-12-09T07:42:22.997Z",
+      "byRound": {
+        "5": {
+          "score": 75,
+          "status": "REVISION_REQUIRED",
+          "tags": [],
+          "notes": "烟灰缸和木箱子穿插了，然后玻璃瓶子表面上缺少概念图里的类似菱形结构的，需要再丰富一下",
+          "updatedAt": "2026-12-09T07:21:15.804Z"
+        },
+        "6": {
+          "score": 90,
+          "status": "APPROVED",
+          "tags": [],
+          "notes": "烟灰缸和木箱子穿插了，然后玻璃瓶子表面上缺少概念图里的类似菱形结构的，需要再丰富一下",
+          "updatedAt": "2026-12-09T07:42:22.997Z"
+        }
+      },
+      "history": [
+        {
+          "round": 5,
+          "score": 75,
+          "status": "REVISION_REQUIRED",
+          "tags": [],
+          "notes": "烟灰缸和木箱子穿插了，然后玻璃瓶子表面上缺少概念图里的类似菱形结构的，需要再丰富一下",
+          "updatedAt": "2026-12-09T07:21:15.804Z"
+        },
+        {
+          "round": 6,
+          "score": 90,
+          "status": "APPROVED",
+          "tags": [],
+          "notes": "烟灰缸和木箱子穿插了，然后玻璃瓶子表面上缺少概念图里的类似菱形结构的，需要再丰富一下",
+          "updatedAt": "2026-12-09T07:42:22.997Z"
+        }
+      ]
+    },
+    "MOD_PROP_09_YELLOWVELVETBARSTOOL": {
+      "assetId": "MOD_PROP_09_YELLOWVELVETBARSTOOL",
+      "assetName": "PROP_09 明黄丝绒镀铬高脚吧椅 (SM_WC_YellowVelvetBarstool)",
+      "stage": "MOD",
+      "agent": "MOD",
+      "round": 5,
+      "mediaPath": "MOD/PROP_09_YellowVelvetBarstool/PROP_09_R5.jpg",
+      "score": 90,
+      "status": "APPROVED",
+      "gatePassed": true,
+      "tags": [],
+      "notes": "",
+      "reviewer": "Director",
+      "updatedAt": "2026-12-09T07:21:21.263Z",
+      "byRound": {
+        "5": {
+          "score": 90,
+          "status": "APPROVED",
+          "tags": [],
+          "notes": "",
+          "updatedAt": "2026-12-09T07:21:21.263Z"
+        }
+      },
+      "history": [
+        {
+          "round": 5,
+          "score": 90,
+          "status": "APPROVED",
+          "tags": [],
+          "notes": "",
+          "updatedAt": "2026-12-09T07:21:21.263Z"
+        }
+      ]
+    },
+    "MOD_PROP_10_MARBLEBARANDLIQUORWALL": {
+      "assetId": "MOD_PROP_10_MARBLEBARANDLIQUORWALL",
+      "assetName": "PROP_10 大理石吧台与金色背光酒墙 (SM_WC_MarbleBarAndLiquorWall)",
+      "stage": "MOD",
+      "agent": "MOD",
+      "round": 8,
+      "mediaPath": "MOD/PROP_10_MarbleBarAndLiquorWall/PROP_10_R8_BottlesCloseUp.jpg",
+      "score": 85,
+      "status": "REVISION_REQUIRED",
+      "gatePassed": false,
+      "tags": [],
+      "notes": "有些瓶子那些钻石效果太过了，太多了，而且太统一了，做一些差异化，包括大小，形状的差异化",
+      "reviewer": "Director",
+      "updatedAt": "2026-12-09T08:29:14.781Z",
+      "byRound": {
+        "5": {
+          "score": 75,
+          "status": "REVISION_REQUIRED",
+          "tags": [],
+          "notes": "酒瓶子结构过于简单，而且重复性太高",
+          "updatedAt": "2026-12-09T07:22:08.597Z"
+        },
+        "6": {
+          "score": 85,
+          "status": "REVISION_REQUIRED",
+          "tags": [],
+          "notes": "有些瓶子需要有一些类似菱形的结构，有点像钻石的效果",
+          "updatedAt": "2026-12-09T07:43:55.422Z"
+        },
+        "7": {
+          "score": 85,
+          "status": "REVISION_REQUIRED",
+          "tags": [],
+          "notes": "现在那些瓶子的面都是方形结构，并不是菱形的结构，不太像钻石的效果",
+          "updatedAt": "2026-12-09T08:07:08.760Z"
+        },
+        "8": {
+          "score": 85,
+          "status": "REVISION_REQUIRED",
+          "tags": [],
+          "notes": "有些瓶子那些钻石效果太过了，太多了，而且太统一了，做一些差异化，包括大小，形状的差异化",
+          "updatedAt": "2026-12-09T08:29:14.781Z"
+        }
+      },
+      "history": [
+        {
+          "round": 5,
+          "score": 75,
+          "status": "REVISION_REQUIRED",
+          "tags": [],
+          "notes": "酒瓶子结构过于简单，而且重复性太高",
+          "updatedAt": "2026-12-09T07:22:08.597Z"
+        },
+        {
+          "round": 6,
+          "score": 85,
+          "status": "REVISION_REQUIRED",
+          "tags": [],
+          "notes": "有些瓶子需要有一些类似菱形的结构，有点像钻石的效果",
+          "updatedAt": "2026-12-09T07:43:55.422Z"
+        },
+        {
+          "round": 7,
+          "score": 85,
+          "status": "REVISION_REQUIRED",
+          "tags": [],
+          "notes": "现在那些瓶子的面都是方形结构，并不是菱形的结构，不太像钻石的效果",
+          "updatedAt": "2026-12-09T08:07:08.760Z"
+        },
+        {
+          "round": 8,
+          "score": 85,
+          "status": "REVISION_REQUIRED",
+          "tags": [],
+          "notes": "有些瓶子那些钻石效果太过了，太多了，而且太统一了，做一些差异化，包括大小，形状的差异化",
+          "updatedAt": "2026-12-09T08:29:14.781Z"
+        }
+      ]
+    },
+    "MOD_PROP_11_STRIPEDCOLUMN": {
+      "assetId": "MOD_PROP_11_STRIPEDCOLUMN",
+      "assetName": "PROP_11 黑白横条纹圆柱与黄铜柱头 (SM_WC_StripedColumn)",
+      "stage": "MOD",
+      "agent": "MOD",
+      "round": 5,
+      "mediaPath": "MOD/PROP_11_StripedColumn/PROP_11_R5.jpg",
+      "score": 90,
+      "status": "APPROVED",
+      "gatePassed": true,
+      "tags": [],
+      "notes": "",
+      "reviewer": "Director",
+      "updatedAt": "2026-12-09T07:22:13.792Z",
+      "byRound": {
+        "5": {
+          "score": 90,
+          "status": "APPROVED",
+          "tags": [],
+          "notes": "",
+          "updatedAt": "2026-12-09T07:22:13.792Z"
+        }
+      },
+      "history": [
+        {
+          "round": 5,
+          "score": 90,
+          "status": "APPROVED",
+          "tags": [],
+          "notes": "",
+          "updatedAt": "2026-12-09T07:22:13.792Z"
+        }
+      ]
+    },
+    "MOD_PROP_12_TERRAZZOCANALBRIDGE": {
+      "assetId": "MOD_PROP_12_TERRAZZOCANALBRIDGE",
+      "assetName": "PROP_12 水磨石蓝砖镶嵌拱桥 (SM_WC_TerrazzoCanalBridge)",
+      "stage": "MOD",
+      "agent": "MOD",
+      "round": 5,
+      "mediaPath": "MOD/PROP_12_TerrazzoCanalBridge/PROP_12_R5.jpg",
+      "score": 90,
+      "status": "APPROVED",
+      "gatePassed": true,
+      "tags": [],
+      "notes": "",
+      "reviewer": "Director",
+      "updatedAt": "2026-12-09T07:22:17.303Z",
+      "byRound": {
+        "5": {
+          "score": 90,
+          "status": "APPROVED",
+          "tags": [],
+          "notes": "",
+          "updatedAt": "2026-12-09T07:22:17.303Z"
+        }
+      },
+      "history": [
+        {
+          "round": 5,
+          "score": 90,
+          "status": "APPROVED",
+          "tags": [],
+          "notes": "",
+          "updatedAt": "2026-12-09T07:22:17.303Z"
+        }
+      ]
+    },
+    "MOD_PROP_13_CURVEDTERRAZZOSTAIRCASE": {
+      "assetId": "MOD_PROP_13_CURVEDTERRAZZOSTAIRCASE",
+      "assetName": "PROP_13 水磨石弧形旋转楼梯 (SM_WC_CurvedTerrazzoStaircase)",
+      "stage": "MOD",
+      "agent": "MOD",
+      "round": 5,
+      "mediaPath": "MOD/PROP_13_CurvedTerrazzoStaircase/PROP_13_R5.jpg",
+      "score": 90,
+      "status": "APPROVED",
+      "gatePassed": true,
+      "tags": [],
+      "notes": "",
+      "reviewer": "Director",
+      "updatedAt": "2026-12-09T07:22:25.473Z",
+      "byRound": {
+        "5": {
+          "score": 90,
+          "status": "APPROVED",
+          "tags": [],
+          "notes": "",
+          "updatedAt": "2026-12-09T07:22:25.473Z"
+        }
+      },
+      "history": [
+        {
+          "round": 5,
+          "score": 90,
+          "status": "APPROVED",
+          "tags": [],
+          "notes": "",
+          "updatedAt": "2026-12-09T07:22:25.473Z"
+        }
+      ]
+    },
+    "MOD_PROP_14_NEONSQUIGGLEANDGLOBESCONCE": {
+      "assetId": "MOD_PROP_14_NEONSQUIGGLEANDGLOBESCONCE",
+      "assetName": "PROP_14 粉红波浪霓虹与黄铜球形壁灯 (SM_WC_NeonSquiggleAndGlobeSconce)",
+      "stage": "MOD",
+      "agent": "MOD",
+      "round": 5,
+      "mediaPath": "MOD/PROP_14_NeonSquiggleAndGlobeSconce/PROP_14_R5.jpg",
+      "score": 90,
+      "status": "APPROVED",
+      "gatePassed": true,
+      "tags": [],
+      "notes": "",
+      "reviewer": "Director",
+      "updatedAt": "2026-12-09T07:22:28.193Z",
+      "byRound": {
+        "5": {
+          "score": 90,
+          "status": "APPROVED",
+          "tags": [],
+          "notes": "",
+          "updatedAt": "2026-12-09T07:22:28.193Z"
+        }
+      },
+      "history": [
+        {
+          "round": 5,
+          "score": 90,
+          "status": "APPROVED",
+          "tags": [],
+          "notes": "",
+          "updatedAt": "2026-12-09T07:22:28.193Z"
+        }
+      ]
+    },
+    "MOD_PROP_15_GLASSBLOCKWALLANDPLANTER": {
+      "assetId": "MOD_PROP_15_GLASSBLOCKWALLANDPLANTER",
+      "assetName": "PROP_15 玻璃砖幕墙与热带棕榈花池 (SM_WC_GlassBlockWallAndPlanter)",
+      "stage": "MOD",
+      "agent": "MOD",
+      "round": 9,
+      "mediaPath": "MOD/PROP_15_GlassBlockWallAndPlanter/PROP_15_R9_PlantCloseUp.jpg",
+      "score": 75,
+      "status": "REVISION_REQUIRED",
+      "gatePassed": false,
+      "tags": [],
+      "notes": "需要匹配概念图的植物种类风格，概念图是Z:\\Work\\Majc\\AI\\3D_ENV_TEST\\CPT\\05_Prop_Sheets里的PROP_15_GlassBlock_Wall_And_Planter_Sheet，现在所选的植物跟概念图没有对上",
+      "reviewer": "Director",
+      "updatedAt": "2026-12-09T08:30:17.365Z",
+      "byRound": {
+        "6": {
+          "score": 75,
+          "status": "REVISION_REQUIRED",
+          "tags": [],
+          "notes": "下方一株株的小植物重复度有点高，需要多样一点",
+          "updatedAt": "2026-12-09T07:23:09.329Z"
+        },
+        "7": {
+          "score": 75,
+          "status": "REVISION_REQUIRED",
+          "tags": [],
+          "notes": "植物的种类造型还需要再参考一下概念图，优先下载使用一下megascan的扫描植物，",
+          "updatedAt": "2026-12-09T07:46:27.854Z"
+        },
+        "8": {
+          "score": 75,
+          "status": "REVISION_REQUIRED",
+          "tags": [],
+          "notes": "需要匹配概念图的植物种类风格，现在所选的植物跟概念图没有对上",
+          "updatedAt": "2026-12-09T08:06:21.096Z"
+        },
+        "9": {
+          "score": 75,
+          "status": "REVISION_REQUIRED",
+          "tags": [],
+          "notes": "需要匹配概念图的植物种类风格，概念图是Z:\\Work\\Majc\\AI\\3D_ENV_TEST\\CPT\\05_Prop_Sheets里的PROP_15_GlassBlock_Wall_And_Planter_Sheet，现在所选的植物跟概念图没有对上",
+          "updatedAt": "2026-12-09T08:30:17.365Z"
+        }
+      },
+      "history": [
+        {
+          "round": 6,
+          "score": 75,
+          "status": "REVISION_REQUIRED",
+          "tags": [],
+          "notes": "下方一株株的小植物重复度有点高，需要多样一点",
+          "updatedAt": "2026-12-09T07:23:09.329Z"
+        },
+        {
+          "round": 7,
+          "score": 75,
+          "status": "REVISION_REQUIRED",
+          "tags": [],
+          "notes": "植物的种类造型还需要再参考一下概念图，优先下载使用一下megascan的扫描植物，",
+          "updatedAt": "2026-12-09T07:46:27.854Z"
+        },
+        {
+          "round": 8,
+          "score": 75,
+          "status": "REVISION_REQUIRED",
+          "tags": [],
+          "notes": "需要匹配概念图的植物种类风格，现在所选的植物跟概念图没有对上",
+          "updatedAt": "2026-12-09T08:06:21.096Z"
+        },
+        {
+          "round": 9,
+          "score": 75,
+          "status": "REVISION_REQUIRED",
+          "tags": [],
+          "notes": "需要匹配概念图的植物种类风格，概念图是Z:\\Work\\Majc\\AI\\3D_ENV_TEST\\CPT\\05_Prop_Sheets里的PROP_15_GlassBlock_Wall_And_Planter_Sheet，现在所选的植物跟概念图没有对上",
+          "updatedAt": "2026-12-09T08:30:17.365Z"
+        }
+      ]
+    }
+  }
+}

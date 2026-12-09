@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "WineClub_V1",
+  "gateThreshold": 90,
+  "updatedAt": "2026-12-09T08:30:17.366Z",
+  "openCount": 2,
+  "tickets": [
+    {
+      "ticketId": "REV-MOD_PROP_15_GLASSBLOCKWALLANDPLANTER-R9",
+      "project": "WineClub_V1",
+      "status": "OPEN",
+      "gateDecision": "REVISION_REQUIRED",
+      "targetAgent": "MOD",
+      "stage": "MOD",
+      "assetId": "MOD_PROP_15_GLASSBLOCKWALLANDPLANTER",
+      "assetName": "PROP_15 玻璃砖幕墙与热带棕榈花池 (SM_WC_GlassBlockWallAndPlanter)",
+      "reviewedRound": 9,
+      "nextRequiredRound": 10,
+      "userScore": 75,
+      "gateThreshold": 90,
+      "scoreGap": 15,
+      "mediaPath": "MOD/PROP_15_GlassBlockWallAndPlanter/PROP_15_R9_PlantCloseUp.jpg",
+      "defectTags": [],
+      "feedback": "需要匹配概念图的植物种类风格，概念图是Z:\\Work\\Majc\\AI\\3D_ENV_TEST\\CPT\\05_Prop_Sheets里的PROP_15_GlassBlock_Wall_And_Planter_Sheet，现在所选的植物跟概念图没有对上",
+      "dispatchPrompt": "你是 MOD，用户对资产 [PROP_15 玻璃砖幕墙与热带棕榈花池 (SM_WC_GlassBlockWallAndPlanter)]（Round 9）的审片打分为 75/100（未达 90 分门禁，需返工优化）。问题标签：综合质量提升。具体修改意见：需要匹配概念图的植物种类风格，概念图是Z:\\Work\\Majc\\AI\\3D_ENV_TEST\\CPT\\05_Prop_Sheets里的PROP_15_GlassBlock_Wall_And_Planter_Sheet，现在所选的植物跟概念图没有对上 请执行返工迭代并输出新轮次审核图与改进报告。",
+      "updatedAt": "2026-12-09T08:30:17.365Z"
+    },
+    {
+      "ticketId": "REV-MOD_PROP_10_MARBLEBARANDLIQUORWALL-R8",
+      "project": "WineClub_V1",
+      "status": "OPEN",
+      "gateDecision": "REVISION_REQUIRED",
+      "targetAgent": "MOD",
+      "stage": "MOD",
+      "assetId": "MOD_PROP_10_MARBLEBARANDLIQUORWALL",
+      "assetName": "PROP_10 大理石吧台与金色背光酒墙 (SM_WC_MarbleBarAndLiquorWall)",
+      "reviewedRound": 8,
+      "nextRequiredRound": 9,
+      "userScore": 85,
+      "gateThreshold": 90,
+      "scoreGap": 5,
+      "mediaPath": "MOD/PROP_10_MarbleBarAndLiquorWall/PROP_10_R8_BottlesCloseUp.jpg",
+      "defectTags": [],
+      "feedback": "有些瓶子那些钻石效果太过了，太多了，而且太统一了，做一些差异化，包括大小，形状的差异化",
+      "dispatchPrompt": "你是 MOD，用户对资产 [PROP_10 大理石吧台与金色背光酒墙 (SM_WC_MarbleBarAndLiquorWall)]（Round 8）的审片打分为 85/100（未达 90 分门禁，需返工优化）。问题标签：综合质量提升。具体修改意见：有些瓶子那些钻石效果太过了，太多了，而且太统一了，做一些差异化，包括大小，形状的差异化 请执行返工迭代并输出新轮次审核图与改进报告。",
+      "updatedAt": "2026-12-09T08:29:14.781Z"
+    }
+  ]
+}
